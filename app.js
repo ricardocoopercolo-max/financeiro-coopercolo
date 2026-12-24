@@ -129,7 +129,7 @@ function sugere(e, usados) {
   const s = Math.sign(e.valor);
   const c = S.l.filter(l => !l.pago && l.sit !== 'cancelado' && !usados?.has(l.id) && efeito(l) === e.valor && dias(l.venc, e.data) <= 7).sort((a, b) => dias(a.venc, e.data) - dias(b.venc, e.data))[0];
   if (c) return { l: c };
-  const n = norma(e.desc), r = REGRAS[n + (s < 0 ? '-' : '+')]; if (r && [s, 0].includes(SUB[subDe(r)]?.s)) return { cat: r, certa: true, pq: 'Você já usou esta categoria para esta descrição' };
+  const n = norma(e.desc), r = REGRAS[n + (s < 0 ? '-' : '+')]; if (r && cats().find(x => x[0] === r)?.[2] && [s, 0].includes(SUB[subDe(r)]?.s)) return { cat: r, certa: true, pq: 'Você já usou esta categoria para esta descrição' };
   const p = PALPITE.find(([re, x]) => x === s && re.test(n)); return p ? { cat: p[2] } : {};
 }
 const doBanco = (e, cat, valor) => ({ desc: e.desc, contato: '', cat, s: Math.sign(e.valor), valor: valor ?? Math.abs(e.valor), comp: e.data, venc: e.data, cc: '' });
@@ -297,7 +297,7 @@ const mostraTela = t => { $('entrada').hidden = t !== 'entrada'; $('app').hidden
 async function abre() {
   papel = await Nuvem.papel();
   if (!papel) { await Nuvem.sair(); throw new Error('Este login ainda não tem acesso ao financeiro. Peça à diretoria.'); }
-  document.body.dataset.papel = papel; $('quem').textContent = { diretoria: 'Diretoria', financeiro: 'Financeiro', leitura: 'Só consulta' }[papel];
+  document.body.dataset.papel = papel; $('copia').hidden = papel !== 'diretoria'; $('quem').textContent = { diretoria: 'Diretoria', financeiro: 'Financeiro', leitura: 'Só consulta' }[papel];
   await recarrega(); mostraTela('app'); rota();
 }
 async function fecha(m) { await Nuvem.sair(); S.l = []; S.e = []; HISTORICO = {}; $('view').textContent = ''; document.querySelectorAll('dialog[open]').forEach(d => d.close()); mostraTela('entrada'); $('en-er').textContent = m || ''; }
@@ -307,6 +307,12 @@ $('en').onsubmit = async ev => {
   b.disabled = false; b.textContent = 'Entrar';
 };
 $('sair').onclick = () => fecha();
+$('copia').onclick = () => pergunta('Cópia de segurança', '<p>Baixa um arquivo com tudo o que está no financeiro: lançamentos, extratos, categorias, histórico e registro de quem fez o quê.</p><p><b>O arquivo tem dados reservados.</b> Guarde numa pasta da cooperativa com acesso restrito. Não mande por WhatsApp nem suba no GitHub.</p>', 'Baixar cópia', async () => {
+  let c; try { c = await Nuvem.copia(); } catch (x) { return x.message; }
+  const d = new Date(), a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify(c)], { type: 'application/json' }));
+  a.href = u; a.download = `copia financeiro ${hoje()} ${pad(d.getHours())}h${pad(d.getMinutes())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60e3);
+  aviso(`Cópia baixada: ${c.linhas.lancamentos} lançamentos e ${c.linhas.extrato} movimentos do banco.`);
+});
 $('senha').onclick = () => pergunta('Trocar senha', '<div class="fs"><label class="i">Senha nova, com 12 caracteres ou mais<input type="password" id="g-s1" autocomplete="new-password"></label><label class="i">Repita a senha nova<input type="password" id="g-s2" autocomplete="new-password"></label></div>', 'Trocar', async () => {
   const p = $('g-s1').value; if (p.length < 12) return 'Use pelo menos 12 caracteres.'; if (p !== $('g-s2').value) return 'As duas senhas não são iguais.';
   try { await Nuvem.trocarSenha(p); } catch (x) { return x.message; } aviso('Senha trocada.');

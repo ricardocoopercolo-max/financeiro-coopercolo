@@ -32,6 +32,16 @@ const Nuvem = (() => {
     async sair() { fixo = null; try { await sb.auth.signOut({ scope: 'local' }); } catch {} },
     async trocarSenha(password) { const { error } = await sb.auth.updateUser({ password }); if (error) throw new Error(/different/i.test(error.message) ? 'A senha nova precisa ser diferente da atual.' : /weak|characters/i.test(error.message) ? 'Senha fraca. Use uma mais longa.' : traduz(error.message)); },
     novaCategoria: async (nome, subgrupo) => ok(await sb.from('categorias').insert({ nome, subgrupo })),
+    // Cópia de tudo num arquivo só. Se alguém gravar algo durante a leitura, lê de novo, para a cópia não sair pela metade.
+    async copia() {
+      const T = { usuarios: 'user_id', dre_grupos: 'codigo', dre_subgrupos: 'codigo', categorias: 'id', contatos: 'id', contas_bancarias: 'id', historico: 'mes,categoria', meses: 'mes', lancamentos: 'id', extrato: 'id', conciliacao: 'lancamento', registro: 'id', registro_cadastros: 'id' };
+      const marca = async () => { const r = []; for (const t of ['registro', 'registro_cadastros', 'extrato', 'conciliacao']) { const { count, error } = await sb.from(t).select('*', { count: 'exact', head: true }); if (error) throw new Error(traduz(error.message || 'Não consegui ler o banco.')); r.push(count); } return r.join(); };
+      for (let i = 0; i < 3; i++) {
+        const m = await marca(), tabelas = {}; for (const t in T) tabelas[t] = await tudo(t, '*', T[t].split(','));
+        if (m === await marca()) return { sistema: 'Financeiro Coopercolo', versao: 1, feita_em: new Date().toISOString(), linhas: Object.fromEntries(Object.entries(tabelas).map(([k, v]) => [k, v.length])), tabelas };
+      }
+      throw new Error('Há gente gravando agora. Tente a cópia daqui a pouco.');
+    },
     lancar: (ls, aprovar, extrato) => rpc('lancar', { p_itens: ls.map(item), p_aprovar: !!aprovar, p_extrato: extrato ?? null }),
     editar: (id, l) => rpc('editar_lancamento', { p_id: id, p_item: item(l) }),
     mudar: (id, acao, data, conta) => rpc('mudar_situacao', { p_id: id, p_acao: acao, p_pago_em: data ?? null, p_conta: conta ?? null }),

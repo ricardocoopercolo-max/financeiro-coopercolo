@@ -44,7 +44,7 @@ nav i{font-style:normal;background:var(--or);border-radius:9px;padding:1px 7px;f
 .grava{cursor:progress}.grava #view,.grava dialog{opacity:.6;pointer-events:none}
 #toast.ruim{background:#7c2411}#toast.ruim button{color:#fff}
 body[data-papel=leitura] :is([data-a=nova],[data-a=aprovartodos],[data-a=importa],[data-a=saldo],[data-a=conctodos],[data-a=conc],[data-a=lanca],[data-a=divide],[data-a=outro],[data-a=arquiva],[data-a=desv]){display:none}
-.quem{display:flex;align-items:center;gap:8px;font-size:14px}
+.quem{flex-wrap:wrap;display:flex;align-items:center;gap:8px;font-size:14px}
 select,input[type=text],input[type=date],input[type=number],input[type=search],input[type=email],input[type=password]{border:1px solid #b9cdc6;border-radius:8px;padding:8px 10px;min-height:44px;background:#fff}
 </style>
 <section id="entrada" class="w" hidden><form id="en" novalidate>
@@ -60,7 +60,7 @@ select,input[type=text],input[type=date],input[type=number],input[type=search],i
 <header class="w"><div class="top">
  <img src="logo.png" alt="Coopercolo">
  <nav aria-label="Telas"><button data-v="lancamentos">Lançamentos</button><button data-v="conciliacao">Conciliação<i id="npend" hidden></i></button><button data-v="movimentacoes">Movimentações</button><button data-v="fluxo">Fluxo de caixa</button><button data-v="dre">DRE</button></nav>
- <div class="quem"><b id="quem"></b><button class="lk" id="senha">Trocar senha</button><button class="lk" id="sair">Sair</button></div>
+ <div class="quem"><b id="quem"></b><button class="lk" id="copia" hidden>Cópia de segurança</button><button class="lk" id="senha">Trocar senha</button><button class="lk" id="sair">Sair</button></div>
 </div></header>
 
 <style>
