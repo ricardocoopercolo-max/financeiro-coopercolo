@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financeiro Coopercolo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://tbzbqaazhkdqvwzvyucr.supabase.co; form-action 'none'; base-uri 'none'">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#FFB94E;--gr:#5C887C;--gd:#3f6a5e;--bl:#3F6891;--m1:#D8E8E3;--m2:#D1EAE3;--m0:#f3f8f6;--ink:#222;--mut:#5f6b66;--line:#dfe9e5;--neg:#a63f28;--am:#fff3df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Barlow,Montserrat,sans-serif;font-weight:900;color:var(--or);line-height:1.05;margin:0}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+.b{border:1px solid var(--gr);background:#fff;color:var(--gd);border-radius:8px;padding:8px 14px;min-height:44px;font-weight:600}
+.b:hover:not(:disabled){background:var(--m0)}
+.b.p{background:var(--gd);border-color:var(--gd);color:#fff}.b.p:hover:not(:disabled){background:#335a4f}
+.b.s{min-height:40px;padding:5px 11px;font-size:14px}
+.neg{color:var(--neg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.aviso{background:var(--am);font-size:14px;padding:8px 0}
+.aviso .w{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+.lk{border:0;background:none;color:var(--bl);text-decoration:underline;font-size:14px;min-height:36px;padding:0}
+nav{order:3;flex-basis:100%}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px 0}
+.top img{height:58px;width:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{border:0;border-bottom:4px solid transparent;background:none;padding:8px 14px;min-height:48px;font-weight:600;color:var(--gd)}
+nav button[aria-current=page]{border-color:var(--or);color:var(--ink)}
+@media(max-width:480px){nav button{padding:8px 8px;font-size:15px}}
+nav i{font-style:normal;background:var(--or);border-radius:9px;padding:1px 7px;font-size:13px;margin-left:6px;color:#222}
+[hidden]{display:none!important}
+#entrada{min-height:100vh;display:grid;place-items:center;padding-block:24px}#en{width:min(380px,100%);display:grid;gap:14px}#en img{width:230px;justify-self:start}#en label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--gd)}#en input{width:100%;font-weight:400;color:var(--ink)}#en .er{margin:0}
+.grava{cursor:progress}.grava #view,.grava dialog{opacity:.6;pointer-events:none}
+#toast.ruim{background:#7c2411}#toast.ruim button{color:#fff}
+body[data-papel=leitura] :is([data-a=nova],[data-a=aprovartodos],[data-a=importa],[data-a=saldo],[data-a=conctodos],[data-a=conc],[data-a=lanca],[data-a=divide],[data-a=outro],[data-a=arquiva],[data-a=desv]){display:none}
+.quem{display:flex;align-items:center;gap:8px;font-size:14px}
+select,input[type=text],input[type=date],input[type=number],input[type=search],input[type=email],input[type=password]{border:1px solid #b9cdc6;border-radius:8px;padding:8px 10px;min-height:44px;background:#fff}
+</style>
+<section id="entrada" class="w" hidden><form id="en" novalidate>
+ <img src="logo.png" alt="Coopercolo">
+ <h1>Financeiro</h1>
+ <label>E-mail<input type="email" id="en-email" autocomplete="username"></label>
+ <label>Senha<input type="password" id="en-senha" autocomplete="current-password"></label>
+ <p class="er" id="en-er" role="alert"></p>
+ <button class="b p" id="en-b">Entrar</button>
+</form></section>
+<div id="app" hidden>
+<div class="aviso"><div class="w"><span><b>Versão de teste.</b> De 2027 em diante, lance só exemplos inventados por enquanto. RASCUNHO, sujeito a revisão da diretoria/jurídico.</span></div></div>
+<header class="w"><div class="top">
+ <img src="logo.png" alt="Coopercolo">
+ <nav aria-label="Telas"><button data-v="lancamentos">Lançamentos</button><button data-v="conciliacao">Conciliação<i id="npend" hidden></i></button><button data-v="movimentacoes">Movimentações</button><button data-v="fluxo">Fluxo de caixa</button><button data-v="dre">DRE</button></nav>
+ <div class="quem"><b id="quem"></b><button class="lk" id="senha">Trocar senha</button><button class="lk" id="sair">Sair</button></div>
+</div></header>
+
+<style>
+.cab{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:22px 0 16px;border-top:1px solid var(--line)}
+h1{font-size:clamp(32px,5vw,44px)}
+.mes{display:flex;align-items:center;gap:6px}.mes b{min-width:158px;text-align:center}
+.mes button{width:44px;padding:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar .sp{flex:1}
+.bar input[type=search]{flex:1 1 220px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:18px}
+.sum div{padding:12px 16px 14px;border-left:1px solid var(--line)}.sum div:first-child{border-left:0;padding-left:0}
+.sum span{display:block;font-size:14px;color:var(--mut)}.sum b{white-space:nowrap;font-size:clamp(15px,2vw,22px);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(odd){border-left:0;padding-left:0}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--gr);color:#fff;text-align:left;font-weight:600;font-size:14px;padding:10px 12px;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:2px 8px;background:var(--m1);color:#2f5348;white-space:nowrap}
+.tag.r{background:var(--or);color:#222}.tag.a{background:#dce7f2;color:#2c4d6e}.tag.c{background:#eee;color:#666}
+.ac{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.vazio{padding:36px 16px;text-align:center;color:var(--mut);background:var(--m0)}
+main{padding-bottom:60px}
+/* conciliação */
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.par>div{padding:12px 16px}.par .bk{background:var(--m0)}
+.par .l1{display:flex;justify-content:space-between;gap:12px}.par .l1 b:last-child{white-space:nowrap;flex:none}
+.par p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.par .sg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.par select{flex:1 1 100%}.par .q{flex-basis:100%;font-size:14px;margin:0}
+@media(max-width:700px){.par{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:4px;background:var(--m1);padding:4px;border-radius:10px}
+.tabs button{border:0;background:none;border-radius:7px;min-height:40px;padding:6px 14px;font-weight:600;color:var(--gd)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+/* dre */
+.dre td,.dre th{padding:7px 12px}.dre th.n{text-align:right}
+.dre tr.g td{background:var(--m1);font-weight:700}
+.dre tr.t td{background:var(--am);font-weight:700}.dre tr.f td{background:var(--or)}.dre tr.f .neg{color:#7c2411}
+.dre tr.s td:first-child{padding-left:24px;font-weight:600;color:var(--gd)}
+.dre tr.c td:first-child{padding-left:40px}.dre tr.d td{font-size:14px;color:var(--mut)}.dre tr.d td:first-child{padding-left:60px}
+.dre td button{border:0;background:none;padding:0;min-height:32px;text-align:left;text-decoration:underline;text-decoration-color:#a9c4bb;text-underline-offset:3px;font-size:inherit}
+.esp{background:var(--am);border-radius:10px;padding:12px 16px;margin-bottom:16px}.esp p{margin:0 0 6px}.esp td{border-color:#ecd9b4;padding-inline:0 12px}.esp td:last-child{padding-right:0}
+.dre tr.x td{background:#eef1f5;font-weight:700}
+.filtros select{flex:1 1 190px}.mais{justify-content:center;margin-top:14px}
+.sb{font-size:26px;margin:22px 0 10px}.fx td{white-space:nowrap}.fx th.n{text-align:right}.fx .gr{width:24%;min-width:120px}.fx i{display:block;height:9px;background:var(--gr);margin:2px 0;border-radius:2px}.fx i.sa{background:var(--or)}
+.lst{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px}.lst label{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);min-height:44px;font-size:15px}.lst span{flex:1}.lst b{white-space:nowrap}.lst input{width:20px;height:20px;min-height:0;flex:none}
+.dv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-bottom:8px}.dv select,.dv input{width:100%}
+.tabs{flex-wrap:wrap}
+.nota{font-size:14px;color:var(--mut);max-width:80ch}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td.n{text-align:left;font-weight:600}.stack .ac{justify-content:flex-start}}
+</style>
+<main class="w"><div class="cab"><h1 id="tit">Lançamentos</h1><div class="mes"><button class="b" id="ant" aria-label="Mês anterior">‹</button><b id="mesn"></b><button class="b" id="pro" aria-label="Próximo mês">›</button></div></div><div id="view"></div></main>
+</div>
+
+<style>
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:92vh;color:var(--ink)}
+dialog::backdrop{background:#1f2b27aa}
+dialog form{padding:20px 22px}
+dialog h2{font-size:30px;margin-bottom:14px}
+.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.fs label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--gd)}
+.fs input,.fs select{width:100%;font-weight:400;color:var(--ink)}
+.fs .i{grid-column:1/-1}.fs .ck{flex-direction:row;align-items:center;min-height:44px;gap:10px}.fs .ck input{width:22px;height:22px;min-height:0}
+.er{color:var(--neg);font-size:14px;min-height:1.4em;margin:8px 0 0}
+.pe{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;border-radius:10px;padding:8px 16px;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100vw - 24px);font-size:15px}
+#toast[hidden]{display:none}#toast button{border:0;background:none;color:var(--or);font-weight:700;min-height:40px}
+@media(max-width:480px){.fs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dl"><form id="fl" novalidate>
+ <h2 id="flt">Nova despesa</h2>
+ <div class="fs">
+  <label class="i">Descrição<input type="text" id="f-desc" autocomplete="off"></label>
+  <label>Valor (R$)<input type="text" id="f-valor" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+  <label><span id="f-cl">Fornecedor</span><input type="text" id="f-cont" list="conts" autocomplete="off"><datalist id="conts"></datalist></label>
+  <label class="i">Categoria<select id="f-cat"></select></label>
+  <label class="nc" hidden>Nome da nova categoria<input type="text" id="f-ncn" autocomplete="off"></label>
+  <label class="nc" hidden>Onde entra no DRE<select id="f-ncs"></select></label>
+  <label class="i">Centro de custo (opcional)<input type="text" id="f-cc" list="ccs" autocomplete="off"><datalist id="ccs"></datalist></label>
+  <label>Mês/dia de competência<input type="date" id="f-comp"></label>
+  <label>Vencimento<input type="date" id="f-venc"></label>
+  <label class="ck" id="f-repl"><input type="checkbox" id="f-rep">Repetir todo mês</label>
+  <label id="f-nl" hidden>Quantos meses ao todo<input type="number" id="f-n" min="2" max="60" value="12"></label>
+ </div>
+ <p class="er" id="f-er" role="alert"></p>
+ <div class="pe"><button type="button" class="b" data-x>Cancelar</button><button class="b p">Salvar</button><button class="b p" id="f-ja">Salvar e aprovar</button></div>
+</form></dialog>
+<dialog id="dg"><form id="fg" novalidate><h2 id="dgt"></h2><div id="dgc"></div><p class="er" id="dg-er" role="alert"></p><div class="pe"><button type="button" class="b" data-x>Cancelar</button><button class="b p" id="dgo">Confirmar</button></div></form></dialog>
+<input type="file" id="arq" accept=".ofx,.csv,.txt" hidden>
+<div id="toast" role="status" hidden><span></span><button>Fechar</button></div>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="nuvem.js"></script>
+<script src="extrato.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
