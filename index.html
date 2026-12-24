@@ -3,459 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financeiro Coopercolo</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#3F6891">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Coopercolo">
-<title>Relatório cirúrgico Coopercolo · versão de teste</title>
-<link rel="icon" href="icone-192.png" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="icone-180.png">
-<link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://tbzbqaazhkdqvwzvyucr.supabase.co; form-action 'none'; base-uri 'none'">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
---bg:#ffffff;--ink:#222222;--mut:#5C887C;--sky:#8DCBBA;--skyd:#D1EAE3;--line:#C4DDD6;--card:#f4f9f7;
---blue:#3F6891;--grn:#5C887C;--acc:#FFB94E;--ok:#5C887C;--bad:#b3261e}
+:root{color-scheme:light;--or:#FFB94E;--gr:#5C887C;--gd:#3f6a5e;--bl:#3F6891;--m1:#D8E8E3;--m2:#D1EAE3;--m0:#f3f8f6;--ink:#222;--mut:#5f6b66;--line:#dfe9e5;--neg:#a63f28;--am:#fff3df}
 *{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
-h1,h2,h3{font-family:Barlow,Montserrat,sans-serif;line-height:1.1;margin:0}
-button,input,select,textarea{font:inherit;color:inherit}
-.beta{background:var(--acc);color:#1b0d00;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
-.top{background:var(--bg);padding:14px 16px 18px;border-bottom:8px solid var(--skyd)}
-.top div{max-width:720px;margin:0 auto}
-.top h1{font-size:clamp(28px,6vw,38px);font-weight:900}
-.top p{margin:6px 0 0;font-size:15px}
-.top .lg img{display:block;height:44px;width:auto}
-.top .eb{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:12px 0 4px}
-main{max-width:720px;margin:0 auto;padding:0 16px}
-.view[hidden]{display:none}
-form{counter-reset:s}
-section.blk{padding:20px 0;border-bottom:1px solid var(--line);counter-increment:s}
-section.blk[hidden]{display:none}
-section.blk h2{font-size:21px;font-weight:600;margin-bottom:12px;display:flex;gap:10px;align-items:center}
-section.blk h2 span::before{content:counter(s)}
-section.blk h2 span{background:var(--grn);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:15px;flex:none}
-label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px;color:var(--mut)}
-label b{color:var(--acc);font-weight:600}
-input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
-.pick{width:100%;min-height:52px;text-align:start;padding:10px 40px 10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;position:relative}
-.pick::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-70%) rotate(45deg)}
-.pick em{font-style:normal;color:var(--mut)}
-.pick strong{font-weight:600;margin-inline-end:6px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.proc{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--card)}
-.proc .row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
-.proc .del{float:right;border:0;background:none;color:var(--bad);min-height:36px;cursor:pointer;font-size:14px}
-.btn{min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--grn);color:#fff;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px dashed var(--line);width:100%}
-.btn.big{width:100%;background:var(--acc);color:#1b0d00;font-size:18px;min-height:56px}
-.box.warn{background:#fff3dc;border:1.5px solid var(--acc)}.box.warn p{margin:6px 0 0;font-size:15px}
-.papel{margin-top:10px}.papel label{margin-top:0}
-.btn.sair{background:#fff;color:var(--ink);border:1.5px solid var(--grn);min-height:44px}
-.btn:disabled{opacity:.55;cursor:wait}
-.chk{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:16px;color:var(--ink);margin:12px 0 0}
-.chk input{width:24px;height:24px;min-height:0;flex:none;margin:0;accent-color:var(--acc)}
-.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
-.err{color:var(--bad);font-size:14px;margin:4px 0 0}
-.box{border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--skyd)}
-.box.bad{background:#fdecea}
-.box.ok{background:var(--ok);color:#fff}
-.box ul{margin:6px 0 0;padding-inline-start:20px}
-.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:12px}
-.files figure{margin:0;position:relative;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--card);display:grid;place-items:center;text-align:center;font-size:13px;padding:4px}
-.files img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.files figure button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:#10223acc;color:#fff;cursor:pointer;z-index:1}
-.upl{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border:2px dashed var(--sky);border-radius:12px;background:var(--skyd);cursor:pointer;font-weight:600;padding:10px;text-align:center}
-.upl input{position:absolute;opacity:0;width:1px;height:1px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;max-width:240px;min-height:64px;border:0;background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--mut);border-top:3px solid transparent}
-nav.tabs button[aria-current=page]{color:var(--ink);border-top-color:var(--acc);font-weight:600}
-.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
-.sheet[hidden]{display:none}
-.sheet header{display:flex;gap:8px;align-items:center;padding:12px 12px 8px;border-bottom:1px solid var(--line);max-width:720px;width:100%;margin:0 auto}
-.sheet header h3{font-size:18px;flex:1}
-.sheet .q{padding:8px 12px;max-width:720px;width:100%;margin:0 auto}
-.sheet ul{list-style:none;margin:0 auto;padding:0 12px 24px;overflow-y:auto;flex:1;max-width:720px;width:100%}
-.sheet li button{width:100%;text-align:start;min-height:52px;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;display:flex;gap:12px;align-items:baseline}
-.sheet li button code{font:700 15px/1.3 Barlow,sans-serif;flex:none;min-width:5.2em;color:var(--ink)}
-.sheet li button:hover,.sheet li button:focus-visible{background:var(--skyd)}
-.sheet li.more{padding:12px 8px;color:var(--mut);font-size:14px}
-.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:22px;line-height:1}
-.card{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:var(--card)}
-.card h3{font-size:18px;font-weight:600}
-.card .meta{font-size:14px;color:var(--mut);margin:4px 0 8px}
-.card ul{margin:6px 0;padding-inline-start:18px;font-size:15px}
-.card details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:500}
-.card dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:15px;margin:8px 0}
-.card dt{color:var(--mut)}.card dd{margin:0;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--skyd)}
-.tag.okk{background:var(--ok);color:#fff}.tag.pend{background:var(--acc);color:#1b0d00}.tag.nc{background:var(--acc);color:#1b0d00}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}
-.toolbar input{flex:1 1 220px}
-.empty{padding:28px 0;color:var(--mut);text-align:center}
-.done{text-align:center;padding:32px 0}
-.done h2{font-size:30px;margin-bottom:8px}
-.done .prot{font:800 28px/1.2 Barlow,sans-serif;color:var(--grn);margin:12px 0}
-.small{font-size:13px;color:var(--mut)}
-.aux{margin-bottom:10px}.sug{margin-top:8px;padding-right:12px}.sug::after{display:none}.chk[hidden]{display:none}section.blk[hidden],[data-doc][hidden]{display:none}[data-doc]{margin-top:14px}[data-doc]>label:first-child{margin-top:0}#sheet .small{color:var(--mut)}
-.lnk{background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px}
-.lrow{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0}
-.top2{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
-.steps{text-align:start;margin:16px auto;max-width:460px;padding-inline-start:22px}
-.steps li{margin:6px 0}
-.mailto{font-weight:700;color:var(--blue);word-break:break-all}
-@media (prefers-reduced-motion:no-preference){.sheet:not([hidden]){animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.4}}}
-.previa{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}.previa caption{text-align:start;font:800 19px Barlow,sans-serif;color:#3F6891;padding-bottom:6px}.previa td{padding:9px 0;border-bottom:1px solid #5C887C;vertical-align:top}.previa td:last-child{text-align:end;white-space:nowrap;font-weight:600}.previa tfoot td{font-weight:700;border-bottom:0;font-size:18px}
-/* visual azul (0.7) */
-.done .prot{color:#3F6891}
-:root{--mut:#222222;--line:#5C887C;--card:#ffffff;--bad:#b3261e;--ok:#3F6891}
-label,.hint,.small,.card .meta,.sheet li.more{color:#222222}
-label{font-weight:600;font-size:15px}.hint,.small{font-size:15px}
-label b{color:#3F6891}
-input,select,textarea,.pick,.proc,.chk,.card,.seg button{border-width:2px}
-.pick em{color:#3F6891;font-weight:500}::placeholder{color:#3F6891;opacity:1}
-.lnk{color:#3F6891;font-weight:600}
-.tag.okk{background:#3F6891}
-nav.tabs{border-top:2px solid #222222}nav.tabs button{color:#222222;font-size:15px;border-top-width:5px}
-.top .eb{color:#3F6891}
-
-body{background:#D8E8E3}
-.beta{background:#FFB94E;color:#222222}
-.top{padding:0 0 18px;border-bottom:0;background:#3F6891;color:#fff}
-.top div{max-width:none}.top .lg{display:block;background:#fff;padding:12px 16px}
-.top .eb,.top h1,.top #sub{padding:0 16px;max-width:752px;margin-inline:auto}.top .eb{color:#fff;margin-top:16px}
-.btn{background:#3F6891}.btn.ghost{background:#fff;border:2px solid #3F6891;color:#3F6891}.btn.sair{background:#fff;border-color:#3F6891;color:#3F6891}
-.btn.big{background:#FFB94E;color:#222222;font-weight:700}
-.box{background:#fff;border:2px solid #3F6891}.box.warn{background:#fff3dc;border-color:#FFB94E}.box.ok{background:#3F6891}
-section.blk{background:#fff;border:0;border-radius:16px;padding:18px 16px;margin:14px 0}
-section.blk h2{font-weight:800;font-size:23px;color:#3F6891}section.blk h2 span{background:#3F6891}
-.proc{background:#fff}.seg button[aria-pressed=true]{background:#3F6891;border-color:#3F6891;font-weight:600}
-nav.tabs{border-top:2px solid #3F6891}nav.tabs button[aria-current=page]{color:#3F6891}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Barlow,Montserrat,sans-serif;font-weight:900;color:var(--or);line-height:1.05;margin:0}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+.b{border:1px solid var(--gr);background:#fff;color:var(--gd);border-radius:8px;padding:8px 14px;min-height:44px;font-weight:600}
+.b:hover:not(:disabled){background:var(--m0)}
+.b.p{background:var(--gd);border-color:var(--gd);color:#fff}.b.p:hover:not(:disabled){background:#335a4f}
+.b.s{min-height:40px;padding:5px 11px;font-size:14px}
+.neg{color:var(--neg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="beta">Versão de teste · uso restrito ao piloto da Coopercolo</div>
-<header class="top"><div>
-<span class="lg"><img src="logo.svg" alt="Coopercolo" width="141" height="44"></span>
-<p class="eb">Relatório cirúrgico</p>
-<h1 id="ttl">Novo relatório cirúrgico</h1>
-<p id="sub">Preencha no consultório e envie pelo seu celular para a Coopercolo.</p>
+<style>
+.aviso{background:var(--am);font-size:14px;padding:8px 0}
+.aviso .w{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between}
+.lk{border:0;background:none;color:var(--bl);text-decoration:underline;font-size:14px;min-height:36px;padding:0}
+nav{order:3;flex-basis:100%}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px 0}
+.top img{height:58px;width:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{border:0;border-bottom:4px solid transparent;background:none;padding:8px 14px;min-height:48px;font-weight:600;color:var(--gd)}
+nav button[aria-current=page]{border-color:var(--or);color:var(--ink)}
+@media(max-width:480px){nav button{padding:8px 8px;font-size:15px}}
+nav i{font-style:normal;background:var(--or);border-radius:9px;padding:1px 7px;font-size:13px;margin-left:6px;color:#222}
+[hidden]{display:none!important}
+#entrada{min-height:100vh;display:grid;place-items:center;padding-block:24px}#en{width:min(380px,100%);display:grid;gap:14px}#en img{width:230px;justify-self:start}#en label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--gd)}#en input{width:100%;font-weight:400;color:var(--ink)}#en .er{margin:0}
+.grava{cursor:progress}.grava #view,.grava dialog{opacity:.6;pointer-events:none}
+#toast.ruim{background:#7c2411}#toast.ruim button{color:#fff}
+body[data-papel=leitura] :is([data-a=nova],[data-a=aprovartodos],[data-a=importa],[data-a=saldo],[data-a=conctodos],[data-a=conc],[data-a=lanca],[data-a=divide],[data-a=outro],[data-a=arquiva],[data-a=desv]){display:none}
+.quem{flex-wrap:wrap;display:flex;align-items:center;gap:8px;font-size:14px}
+select,input[type=text],input[type=date],input[type=number],input[type=search],input[type=email],input[type=password]{border:1px solid #b9cdc6;border-radius:8px;padding:8px 10px;min-height:44px;background:#fff}
+</style>
+<section id="entrada" class="w" hidden><form id="en" novalidate>
+ <img src="logo.png" alt="Coopercolo">
+ <h1>Financeiro</h1>
+ <label>E-mail<input type="email" id="en-email" autocomplete="username"></label>
+ <label>Senha<input type="password" id="en-senha" autocomplete="current-password"></label>
+ <p class="er" id="en-er" role="alert"></p>
+ <button class="b p" id="en-b">Entrar</button>
+</form></section>
+<div id="app" hidden>
+<div class="aviso"><div class="w"><span><b>Versão de teste.</b> De 2027 em diante, lance só exemplos inventados por enquanto. RASCUNHO, sujeito a revisão da diretoria/jurídico.</span></div></div>
+<header class="w"><div class="top">
+ <img src="logo.png" alt="Coopercolo">
+ <nav aria-label="Telas"><button data-v="lancamentos">Lançamentos</button><button data-v="conciliacao">Conciliação<i id="npend" hidden></i></button><button data-v="movimentacoes">Movimentações</button><button data-v="fluxo">Fluxo de caixa</button><button data-v="dre">DRE</button></nav>
+ <div class="quem"><b id="quem"></b><button class="lk" id="copia" hidden>Cópia de segurança</button><button class="lk" id="senha">Trocar senha</button><button class="lk" id="sair">Sair</button></div>
 </div></header>
 
-<main>
-<div class="box" id="conta">
-<div id="conta-in"><div class="top2"><span>Tem login da cooperativa? Seus relatórios vão sozinhos, sem abrir o e-mail.</span><button type="button" class="btn" id="conta-abrir">Entrar</button></div>
-<form id="conta-f" hidden>
-<label for="conta-email">E-mail</label><input id="conta-email" type="email" autocomplete="username" required>
-<label for="conta-senha">Senha</label><input id="conta-senha" type="password" autocomplete="current-password" required>
-<div class="toolbar"><button class="btn" id="conta-go" type="submit">Entrar</button></div>
-<p class="small" style="margin:0">Esqueceu a senha? Fale com a cooperativa.</p>
-</form><p class="err" id="conta-msg" aria-live="polite" style="margin:0"></p></div>
-<div id="conta-ok" class="top2" hidden><span>Você entrou como <strong id="conta-nome"></strong></span><button type="button" class="btn sair" id="conta-sair">Sair</button></div>
-</div>
-<!-- ============ NOVO RELATÓRIO ============ -->
-<div class="view" id="v-novo">
-<form id="f" novalidate>
-<div class="box bad" id="errs" hidden></div>
-
-<section class="blk" id="s-modo"><h2><span></span>O que você vai enviar</h2>
-<div class="seg" data-seg="modo"><button type="button" data-v="pedido">Pedido de autorização</button><button type="button" data-v="busca">Cirurgia realizada</button><button type="button" data-v="urgencia">Urgência já realizada</button></div>
-<p class="hint" id="modo-hint"></p>
-</section>
-
-<section class="blk" id="s-mod"><h2><span></span>Modelos</h2>
-<div class="seg" id="mod-list"></div>
-<p class="hint" id="mod-hint">Você ainda não tem modelos. Preencha um relatório e toque em “Salvar como modelo”, no fim da página, ou salve depois de enviar.</p>
-<p class="hint" id="mod-applied" hidden></p>
-<p style="margin:8px 0 0"><button type="button" class="btn ghost" id="mod-edit" style="width:auto;min-height:40px;padding:6px 14px" hidden>Excluir modelos</button></p>
-</section>
-
-<section class="blk" id="s-med"><h2><span></span>Médico</h2>
-<div class="row">
-<div><label for="med-crm">CRM <b>*</b></label><input id="med-crm" data-k="med.crm" inputmode="numeric" placeholder="Digite o CRM"></div>
-<div><label for="med-nome">Seu nome <b>*</b></label><input id="med-nome" data-k="med.nome" autocomplete="off"></div>
-</div>
-<div id="med-sug"></div>
-<p class="hint" id="crm-hint">Digite o CRM ou o seu nome e escolha na lista. Fica guardado neste celular para os próximos relatórios.</p>
-<label>Recebe por (grupo) <b>*</b></label><button type="button" class="pick" id="p-rec-n"></button><div id="rec-q-n" aria-live="polite"></div>
-</section>
-
-<section class="blk" id="s-pac"><h2><span></span>Paciente</h2>
-<label for="pac-nome">Nome completo <b>*</b></label><input id="pac-nome" data-k="pac.nome" autocomplete="off">
-<div class="row">
-<div><label for="pac-cpf">CPF <b>*</b></label><input id="pac-cpf" data-k="pac.cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"><p class="err" id="cpf-err" hidden>CPF inválido. Confira os números.</p><label class="chk"><input type="checkbox" id="n-nao-cpf"><span>Não tenho agora</span></label></div>
-<div><label for="pac-nasc">Data de nascimento</label><input id="pac-nasc" data-k="pac.nasc" type="date"></div>
-</div>
-<div class="row">
-<div><label for="pac-tel">Telefone com DDD <b>*</b></label><input id="pac-tel" data-k="pac.tel" inputmode="tel" placeholder="(71) 90000-0000"><label class="chk"><input type="checkbox" id="n-nao-tel"><span>Não tenho agora</span></label></div>
-<div><label for="pac-cart">Nº da carteirinha</label><input id="pac-cart" data-k="pac.cart" inputmode="numeric"></div>
-</div>
-<label>Convênio <b>*</b></label>
-<button type="button" class="pick" id="p-conv" data-pick="conv"><em>Toque para escolher o convênio</em></button>
-<div data-doc="n:cart" hidden></div>
-<div id="cassi-wrap" hidden><label>Qual é o plano? <b>*</b></label><div class="seg" data-seg="cassi"><button type="button" data-v="Cassi">Cassi</button><button type="button" data-v="Cassi Vida">Cassi Vida</button></div></div>
-<div id="plano-wrap" hidden><label for="plano">Qual é o convênio do paciente? <b>*</b></label><input id="plano" data-k="plano" placeholder="Ex.: Porto Seguro"></div>
-<div id="prest-wrap" hidden><label for="prest">Código do prestador (Coopercolo neste convênio)</label><input id="prest" data-k="prest"><p class="hint">Preenchido pelo Manual Fature Certo. Sai no relatório médico, ao lado de “honorários cobrados via Coopercolo”, para o hospital colocar na guia de solicitação.</p></div>
-</section>
-
-<section class="blk" id="s-cir"><h2><span></span>Cirurgia</h2>
-<label>Hospital <b>*</b></label>
-<button type="button" class="pick" id="p-hosp" data-pick="hosp"><em>Toque para escolher o hospital</em></button>
-<div class="row">
-<div id="cir-data-wrap"><label for="cir-data">Data prevista</label><input id="cir-data" data-k="data" type="date"></div>
-<div><label for="cir-regime">Regime</label><select id="cir-regime" data-k="regime"><option>Internação</option><option>Ambulatorial</option><option>Day clinic</option></select></div>
-</div>
-<div id="carater-wrap"><label>Caráter</label>
-<div class="seg" data-seg="carater"><button type="button" data-v="Eletiva">Eletiva</button><button type="button" data-v="Urgência">Urgência</button></div></div>
-</section>
-
-<section class="blk" id="s-urg" hidden><h2><span></span>Realização da cirurgia</h2>
-<div class="row">
-<div><label for="u-data">Dia em que operou <b>*</b></label><input id="u-data" data-k="urg.data" type="date"></div>
-<div><label for="u-ini">Início</label><input id="u-ini" data-k="urg.inicio" type="time"></div>
-<div><label for="u-fim">Término</label><input id="u-fim" data-k="urg.fim" type="time"></div>
-</div>
-<h3 style="font-size:18px;margin:18px 0 0">Equipe</h3>
-<p class="hint">Toque e digite parte do nome ou do CRM. Quem não é cooperado pode ser digitado à mão.</p>
-<div id="u-aux"></div>
-<p class="hint" id="u-prev"></p>
-<div id="u-falta" aria-live="polite"></div>
-<label>Teve instrumentador? <b>*</b></label><div class="seg" data-instr="urg"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
-<div id="u-instr-w" hidden><label for="u-instr-n">Nome do instrumentador <b>*</b></label><input id="u-instr-n" autocomplete="off"></div>
-<label>Como dividir os honorários na folha?</label><div class="seg" data-rat="urg"><button type="button" data-v="false">Eu recebo tudo</button><button type="button" data-v="true">Ratear com os auxiliares</button></div><div id="u-rat-p" aria-live="polite"></div>
-<div id="n-guias" hidden><h3 style="font-size:18px;margin:18px 0 0">Guias</h3><div data-doc="n:hon"></div><div data-doc="n:int"></div></div>
-<label for="u-dest">Destino do paciente</label>
-<select id="u-dest" data-k="urg.destino"><option>Enfermaria / apartamento</option><option>UTI</option><option>Alta no mesmo dia</option><option>Outro</option></select>
-<label class="chk"><input type="checkbox" id="u-decl" data-k="urg.declaro"><span>Declaro que realizei esta cirurgia na data informada, com os procedimentos deste relatório. <b>*</b></span></label>
-<p class="hint">A descrição cirúrgica é sigilosa e não entra neste relatório.</p>
-</section>
-
-<section class="blk" id="s-cid"><h2><span></span>Diagnóstico (CID-10)</h2>
-<label>CID principal <b>*</b></label>
-<button type="button" class="pick" id="p-cid" data-pick="cid"><em>Busque pelo código ou pelo nome da doença</em></button>
-<label>CID secundário</label>
-<button type="button" class="pick" id="p-cid2" data-pick="cid2"><em>Opcional</em></button>
-</section>
-
-<section class="blk" id="s-proc"><h2><span></span>Procedimentos (CBHPM)</h2>
-<div id="procs"></div>
-<button type="button" class="btn ghost" id="add-proc">+ Adicionar procedimento</button>
-<label class="chk"><input type="checkbox" id="robo" data-k="robotica"><span>Cirurgia robótica</span></label>
-<div id="endo-wrap" hidden><label for="grau-endo">Grau da endometriose (Promédica) <b>*</b></label>
-<select id="grau-endo" data-k="grauEndo"><option value="">Escolha o grau</option><option value="Grau 1: sem comprometimento intestinal e sem histerectomia (pacote 31000018)">Grau 1: sem comprometimento intestinal e sem histerectomia</option><option value="Grau 2: com comprometimento intestinal ou com histerectomia (pacote 31000019)">Grau 2: com comprometimento intestinal ou com histerectomia</option><option value="Grau 3: com comprometimento intestinal e com histerectomia (pacote 31000020)">Grau 3: com comprometimento intestinal e com histerectomia</option></select>
-<p class="hint">A Promédica paga por grau. Sem esta resposta, a equipe precisa ligar para você.</p></div>
-</section>
-
-<section class="blk" id="n-hon" hidden><h2><span></span>Honorários e equipe</h2>
-<p class="hint" style="margin:0" id="n-prev"></p>
-<div id="n-eq"><div id="n-aux"></div></div>
-<div id="n-falta" aria-live="polite"></div>
-<label for="n-val">Valor dos honorários (R$) <b>*</b></label><input id="n-val" inputmode="decimal" placeholder="Ex.: 5.000,00" autocomplete="off">
-<p class="hint">Quem define o valor é você. Vai só para a equipe da Coopercolo, não sai no relatório médico.</p>
-<label>Esse valor é <b>*</b></label>
-<div class="seg"><button type="button" data-hbase="cirurgiao">Só do cirurgião</button><button type="button" data-hbase="equipe">Da equipe toda</button></div>
-<p class="hint">Só do cirurgião: a parte da equipe é somada. Da equipe toda: o valor é dividido.</p>
-<label class="chk"><input type="checkbox" id="n-instr"><span>Tem instrumentador (10%)</span></label>
-<div id="n-previa" aria-live="polite"></div>
-<div id="n-okw" hidden><label class="chk"><input type="checkbox" id="n-ok"><span>Aprovo estes valores <b>*</b></span></label></div>
-</section>
-
-<section class="blk" id="s-opme"><h2><span></span>OPME e materiais</h2>
-<label id="opme-lbl">Vai precisar de OPME?</label>
-<div class="seg" data-seg="opme"><button type="button" data-v="Não">Não</button><button type="button" data-v="Sim">Sim</button></div>
-<div id="opme-wrap" hidden><label for="opme-desc">Quais materiais e quantidades</label><textarea id="opme-desc" data-k="opmeDesc" placeholder="Ex.: tela de polipropileno 15x15 cm (1), grampeador linear (1)"></textarea></div>
-</section>
-
-<section class="blk" id="s-ind"><h2><span></span>Indicação clínica</h2>
-<label for="indic" id="ind-lbl">Resumo do quadro e justificativa <b>*</b></label>
-<textarea id="indic" data-k="indic" placeholder="História, exame físico, exames que confirmam o diagnóstico, tratamentos já feitos."></textarea>
-</section>
-
-<section class="blk" id="s-ex"><h2><span></span>Exames e documentos</h2>
-<label class="upl" for="arq"><input id="arq" type="file" accept="image/*,application/pdf" multiple>Tirar foto ou escolher arquivo</label>
-<p class="hint">Fotos de laudos, imagens, pedidos e carteirinha. As fotos são reduzidas antes do envio.</p>
-<div class="files" id="files"></div>
-</section>
-
-<section class="blk"><h2><span></span>Observações</h2>
-<label for="obs">Algo mais para a equipe</label>
-<textarea id="obs" data-k="obs" style="min-height:80px"></textarea>
-</section>
-
-<div style="padding:20px 0 8px">
-<button class="btn big" id="enviar" type="submit">Gerar e enviar relatório</button>
-<div style="margin-top:12px"><button type="button" class="btn" style="width:100%" id="mod-save">Salvar como modelo</button>
-<div id="mod-box" hidden style="margin-top:10px"><label for="mod-nome">Nome do modelo</label><input id="mod-nome" placeholder="Ex.: Vesícula por vídeo"><p class="hint">Guarda CID, procedimentos, vias, OPME, indicação e observações. Os dados do paciente e o convênio não entram.</p><div class="toolbar"><button type="button" class="btn" id="mod-ok">Salvar modelo</button><button type="button" class="btn ghost" id="mod-cancel" style="width:auto">Cancelar</button></div></div>
-<p class="hint" id="mod-msg" aria-live="polite"></p></div>
-<p class="hint" id="prog" aria-live="polite"></p>
-<p class="small"><span data-sem>O app gera os PDFs no seu celular e abre o compartilhamento. Escolha o seu e-mail e mande para <strong>cadastro@coopercolo.com.br</strong>. Os dados do paciente ficam só neste celular e no e-mail que você enviar.</span><span data-com hidden>Como você entrou com o seu login, o relatório e os anexos vão sozinhos para o e-mail do cadastro da Coopercolo.</span></p>
-</div>
-</form>
-
-<div class="done" id="done" hidden>
-<h2 id="done-t">Relatório pronto</h2>
-<p>Número do protocolo</p>
-<div class="prot" id="prot"></div>
-<div class="box ok" id="ok-box" role="status" hidden><strong>✓ Relatório enviado com sucesso</strong><br><span class="small" style="color:inherit">A Coopercolo já recebeu o relatório com os anexos. Não precisa mandar mais nada.</span></div>
-<p class="hint" id="nuvem-st" aria-live="polite"></p>
-<div id="manual">
-<div class="box" style="text-align:start">
-<strong>Agora é só enviar para a Coopercolo</strong>
-<ol class="steps">
-<li>A tela de compartilhar abre sozinha. Se não abrir, toque em <strong>Enviar</strong> abaixo.</li>
-<li>Escolha o seu app de e-mail (Gmail, Mail ou Outlook).</li>
-<li>No destinatário, coloque <span class="mailto">cadastro@coopercolo.com.br</span>. O endereço já foi copiado: é só colar.</li>
-</ol>
-</div>
-<p><button class="btn big" id="done-share" type="button">Enviar</button></p>
-<p class="hint" id="share-st" aria-live="polite"></p>
-</div>
-<p><button class="btn ghost" id="outro" type="button" style="width:auto">Fazer outro relatório</button></p>
-<details class="card" style="text-align:start"><summary>Salvar este relatório como modelo</summary>
-<label for="dm-nome">Nome do modelo</label><input id="dm-nome" placeholder="Ex.: Vesícula por vídeo">
-<p class="hint">Os dados do paciente e o convênio não entram. Confira se a indicação e as observações não citam o nome dele.</p>
-<div class="toolbar"><button type="button" class="btn" id="dm-ok">Salvar modelo</button></div><p class="hint" id="dm-msg" aria-live="polite"></p></details>
-<p class="small">Se fechar agora, dá para enviar depois em “Meus envios”. As fotos de exames ficam guardadas só até você fechar esta página.</p>
-</div>
+<style>
+.cab{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:22px 0 16px;border-top:1px solid var(--line)}
+h1{font-size:clamp(32px,5vw,44px)}
+.mes{display:flex;align-items:center;gap:6px}.mes b{min-width:158px;text-align:center}
+.mes button{width:44px;padding:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar .sp{flex:1}
+.bar input[type=search]{flex:1 1 220px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:18px}
+.sum div{padding:12px 16px 14px;border-left:1px solid var(--line)}.sum div:first-child{border-left:0;padding-left:0}
+.sum span{display:block;font-size:14px;color:var(--mut)}.sum b{white-space:nowrap;font-size:clamp(15px,2vw,22px);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(odd){border-left:0;padding-left:0}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--gr);color:#fff;text-align:left;font-weight:600;font-size:14px;padding:10px 12px;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:2px 8px;background:var(--m1);color:#2f5348;white-space:nowrap}
+.tag.r{background:var(--or);color:#222}.tag.a{background:#dce7f2;color:#2c4d6e}.tag.c{background:#eee;color:#666}
+.ac{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.vazio{padding:36px 16px;text-align:center;color:var(--mut);background:var(--m0)}
+main{padding-bottom:60px}
+/* conciliação */
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.par>div{padding:12px 16px}.par .bk{background:var(--m0)}
+.par .l1{display:flex;justify-content:space-between;gap:12px}.par .l1 b:last-child{white-space:nowrap;flex:none}
+.par p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.par .sg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.par select{flex:1 1 100%}.par .q{flex-basis:100%;font-size:14px;margin:0}
+@media(max-width:700px){.par{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:4px;background:var(--m1);padding:4px;border-radius:10px}
+.tabs button{border:0;background:none;border-radius:7px;min-height:40px;padding:6px 14px;font-weight:600;color:var(--gd)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+/* dre */
+.dre td,.dre th{padding:7px 12px}.dre th.n{text-align:right}
+.dre tr.g td{background:var(--m1);font-weight:700}
+.dre tr.t td{background:var(--am);font-weight:700}.dre tr.f td{background:var(--or)}.dre tr.f .neg{color:#7c2411}
+.dre tr.s td:first-child{padding-left:24px;font-weight:600;color:var(--gd)}
+.dre tr.c td:first-child{padding-left:40px}.dre tr.d td{font-size:14px;color:var(--mut)}.dre tr.d td:first-child{padding-left:60px}
+.dre td button{border:0;background:none;padding:0;min-height:32px;text-align:left;text-decoration:underline;text-decoration-color:#a9c4bb;text-underline-offset:3px;font-size:inherit}
+.esp{background:var(--am);border-radius:10px;padding:12px 16px;margin-bottom:16px}.esp p{margin:0 0 6px}.esp td{border-color:#ecd9b4;padding-inline:0 12px}.esp td:last-child{padding-right:0}
+.dre tr.x td{background:#eef1f5;font-weight:700}
+.filtros select{flex:1 1 190px}.mais{justify-content:center;margin-top:14px}
+.sb{font-size:26px;margin:22px 0 10px}.fx td{white-space:nowrap}.fx th.n{text-align:right}.fx .gr{width:24%;min-width:120px}.fx i{display:block;height:9px;background:var(--gr);margin:2px 0;border-radius:2px}.fx i.sa{background:var(--or)}
+.lst{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px}.lst label{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);min-height:44px;font-size:15px}.lst span{flex:1}.lst b{white-space:nowrap}.lst input{width:20px;height:20px;min-height:0;flex:none}
+.dv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-bottom:8px}.dv select,.dv input{width:100%}
+.tabs{flex-wrap:wrap}
+.nota{font-size:14px;color:var(--mut);max-width:80ch}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td.n{text-align:left;font-weight:600}.stack .ac{justify-content:flex-start}}
+</style>
+<main class="w"><div class="cab"><h1 id="tit">Lançamentos</h1><div class="mes"><button class="b" id="ant" aria-label="Mês anterior">‹</button><b id="mesn"></b><button class="b" id="pro" aria-label="Próximo mês">›</button></div></div><div id="view"></div></main>
 </div>
 
-<!-- ============ MEUS ENVIOS ============ -->
-<div class="view" id="v-meus" hidden>
-<div class="toolbar"><input id="q-meus" type="search" placeholder="Buscar por nome ou CPF do paciente"></div>
-<div id="meus-list"></div>
-<details class="card" style="margin-top:28px"><summary>Sobre esta versão de teste</summary>
-<p class="small">Esta é a versão de teste do app da Coopercolo. <span data-sem>Os relatórios ficam guardados só neste aparelho, neste navegador. A cooperativa recebe o que você enviar por e-mail.</span><span data-com hidden>Os relatórios ficam guardados só neste aparelho, neste navegador. Com o seu login, a cooperativa recebe o e-mail automaticamente. Só os seus modelos ficam na sua conta.</span></p>
-<p class="small">Encontrou um erro ou tem uma sugestão? Mande para cadastro@coopercolo.com.br com o assunto “App piloto”.</p>
-<p><button type="button" class="btn ghost" id="wipe" style="width:auto">Apagar todos os dados deste celular</button></p>
-<p class="small" id="wipe-msg"></p>
-</details>
-</div>
-
-<!-- ============ CIRURGIA REALIZADA ============ -->
-<div class="view" id="v-op" hidden>
-<form id="fo" novalidate>
-<p style="margin:16px 0 0"><button type="button" class="btn ghost" id="op-back" style="width:auto">← Voltar para meus envios</button></p>
-<div class="box" id="op-resumo"></div>
-<div class="box bad" id="op-errs" hidden></div>
-
-<section class="blk" id="op-pac" hidden><h2><span></span>Dados do paciente que faltam</h2>
-<p class="hint" style="margin:0">A cooperativa precisa deles para faturar.</p>
-<div id="op-cpf-w"><label for="op-cpf">CPF <b>*</b></label><input id="op-cpf" data-r="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><label class="chk"><input type="checkbox" id="op-nao-cpf"><span>Não tenho agora</span></label></div>
-<div id="op-tel-w"><label for="op-tel">Telefone com DDD <b>*</b></label><input id="op-tel" data-r="tel" inputmode="tel" placeholder="(71) 90000-0000"><label class="chk"><input type="checkbox" id="op-nao-tel"><span>Não tenho agora</span></label></div>
-<div id="op-cart-w"><label for="op-cart">Nº da carteirinha</label><input id="op-cart" data-r="cart" inputmode="numeric"><div data-doc="op:cart"></div></div>
-</section>
-
-<section class="blk"><h2><span></span>Onde e quando foi</h2>
-<label>Hospital onde operou <b>*</b></label><button type="button" class="pick" id="p-ophosp"></button>
-<p class="hint">Vem do pedido. Se operou em outro, toque para trocar.</p>
-<div class="row">
-<div><label for="op-data">Dia em que operou <b>*</b></label><input id="op-data" data-r="data" type="date"></div>
-<div><label for="op-ini">Início</label><input id="op-ini" data-r="inicio" type="time"></div>
-<div><label for="op-fim">Término</label><input id="op-fim" data-r="fim" type="time"></div>
-</div>
-<p class="hint">O horário conta para o adicional de urgência à noite, nos fins de semana e nos feriados.</p>
-<label>Caráter</label>
-<div class="seg" data-rseg="carater"><button type="button" data-v="Eletiva">Eletiva</button><button type="button" data-v="Urgência">Urgência</button></div>
-</section>
-
-<section class="blk"><h2><span></span>Diagnóstico (CID-10)</h2>
-<div id="op-cid-q"><p class="small" style="margin:0">No pedido:</p><p id="op-cid-ped" style="margin:4px 0 12px"></p>
-<div class="seg" data-rseg="cidOk"><button type="button" data-v="Confirmo">Confirmo</button><button type="button" data-v="Mudou">Quero mudar</button></div></div>
-<div id="op-cid-ed"><label>CID principal <b>*</b></label><button type="button" class="pick" id="p-opcid"></button>
-<label>CID secundário</label><button type="button" class="pick" id="p-opcid2"></button><button type="button" class="lnk" id="op-cid2-x">Tirar o CID secundário</button></div>
-</section>
-
-<section class="blk"><h2><span></span>Procedimentos realizados</h2>
-<div id="op-proc-q"><p class="small" style="margin:0">No pedido:</p><ul id="op-proc-ped" style="margin:4px 0 12px;padding-inline-start:18px"></ul>
-<div class="seg" data-rseg="procOk"><button type="button" data-v="Confirmo">Confirmo, foi isso</button><button type="button" data-v="Mudou">Mudar ou acrescentar</button></div></div>
-<div id="op-proc-ed" style="margin-top:14px"><div id="op-procs"></div>
-<button type="button" class="btn ghost" id="op-add-proc">+ Adicionar procedimento</button></div>
-<div data-doc="op:just" hidden></div>
-<label class="chk"><input type="checkbox" id="op-robo" data-r="robotica"><span>Cirurgia robótica</span></label>
-</section>
-
-<section class="blk"><h2><span></span>Equipe</h2>
-<p class="hint" style="margin:0">Toque e digite parte do nome ou do CRM. Quem não é cooperado pode ser digitado à mão.</p>
-<div id="op-aux"></div>
-<p class="hint" id="op-prev"></p>
-<div id="op-falta" aria-live="polite"></div>
-<label>Teve instrumentador? <b>*</b></label><div class="seg" data-instr="op"><button type="button" data-v="Sim">Sim</button><button type="button" data-v="Não">Não</button></div>
-<div id="op-instr-w" hidden><label for="op-instr-n">Nome do instrumentador <b>*</b></label><input id="op-instr-n" autocomplete="off"></div>
-<label>Como dividir os honorários na folha?</label><div class="seg" data-rat="op"><button type="button" data-v="false">Eu recebo tudo</button><button type="button" data-v="true">Ratear com os auxiliares</button></div><div id="op-rat-p" aria-live="polite"></div>
-<label>Recebe por (grupo) <b>*</b></label><button type="button" class="pick" id="p-rec-op"></button><div id="rec-q-op" aria-live="polite"></div>
-</section>
-
-<section class="blk" id="o-hon" hidden><h2><span></span>Honorários</h2>
-<p class="hint" style="margin:0" id="o-prev"></p>
-
-<div id="o-falta" aria-live="polite"></div>
-<label for="o-val">Valor dos honorários (R$) <b>*</b></label><input id="o-val" inputmode="decimal" placeholder="Ex.: 5.000,00" autocomplete="off">
-<p class="hint">Quem define o valor é você. Vai só para a equipe da Coopercolo, não sai no relatório médico.</p>
-<label>Esse valor é <b>*</b></label>
-<div class="seg"><button type="button" data-hbase="cirurgiao">Só do cirurgião</button><button type="button" data-hbase="equipe">Da equipe toda</button></div>
-<p class="hint">Só do cirurgião: a parte da equipe é somada. Da equipe toda: o valor é dividido.</p>
-<label class="chk"><input type="checkbox" id="o-instr"><span>Tem instrumentador (10%)</span></label>
-<div id="o-previa" aria-live="polite"></div>
-<div id="o-okw" hidden><label class="chk"><input type="checkbox" id="o-ok"><span>Aprovo estes valores <b>*</b></span></label></div>
-</section>
-
-<section class="blk" id="op-guias" hidden><h2><span></span>Guias</h2>
-<div data-doc="op:hon"></div><div data-doc="op:int"></div>
-</section>
-
-<section class="blk"><h2><span></span>OPME utilizado</h2>
-<div class="seg" data-rseg="opme"><button type="button" data-v="Não">Não usou</button><button type="button" data-v="Sim">Usou</button></div>
-<div id="op-opme-wrap" hidden><label for="op-opme-desc">Materiais e quantidades usados</label><textarea id="op-opme-desc" data-r="opmeDesc"></textarea><p class="hint">Fotografe as etiquetas em “Fotos e documentos”.</p></div>
-</section>
-
-<section class="blk"><h2><span></span>Destino do paciente</h2>
-<label for="op-dest">Para onde o paciente foi</label>
-<select id="op-dest" data-r="destino"><option>Enfermaria / apartamento</option><option>UTI</option><option>Alta no mesmo dia</option><option>Outro</option></select>
-</section>
-
-<section class="blk"><h2><span></span>Declaração</h2>
-<label class="chk"><input type="checkbox" id="op-decl" data-r="declaro"><span>Declaro que realizei a cirurgia nesta data, com os procedimentos informados acima. <b>*</b></span></label>
-<p class="hint">A descrição cirúrgica é sigilosa e não entra neste relatório. Informe só a realização e os códigos.</p>
-</section>
-
-<section class="blk"><h2><span></span>Fotos e documentos</h2>
-<label class="upl" for="op-arq"><input id="op-arq" type="file" accept="image/*,application/pdf" multiple>Tirar foto ou escolher arquivo</label>
-<p class="hint">Folha de sala e etiquetas de OPME. Não envie a descrição cirúrgica.</p>
-<div class="files" id="op-files"></div>
-</section>
-
-<section class="blk"><h2><span></span>Observações</h2>
-<label for="op-obs">Algo mais para a equipe (sem dados clínicos)</label>
-<textarea id="op-obs" data-r="obs" style="min-height:80px"></textarea>
-</section>
-
-<div style="padding:20px 0 8px">
-<button class="btn big" id="op-enviar" type="submit">Confirmar e enviar</button>
-<p class="hint" id="op-prog" aria-live="polite"></p>
-</div>
-</form>
-</div>
-</main>
-
-<nav class="tabs" aria-label="Seções">
-<button type="button" data-tab="novo" aria-current="page">Novo relatório</button>
-<button type="button" data-tab="meus">Meus envios</button>
-</nav>
-
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t">
-<header><h3 id="sh-t"></h3><button type="button" class="x" id="sh-x" aria-label="Fechar">×</button></header>
-<div class="q"><input id="sh-q" type="search" autocomplete="off" placeholder="Digite código ou nome"></div>
-<ul id="sh-list"></ul>
-</div>
-
-<script src="nuvem.js?v=9"></script>
-<script src="app.js?v=11"></script>
+<style>
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,calc(100vw - 24px));max-height:92vh;color:var(--ink)}
+dialog::backdrop{background:#1f2b27aa}
+dialog form{padding:20px 22px}
+dialog h2{font-size:30px;margin-bottom:14px}
+.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.fs label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--gd)}
+.fs input,.fs select{width:100%;font-weight:400;color:var(--ink)}
+.fs .i{grid-column:1/-1}.fs .ck{flex-direction:row;align-items:center;min-height:44px;gap:10px}.fs .ck input{width:22px;height:22px;min-height:0}
+.er{color:var(--neg);font-size:14px;min-height:1.4em;margin:8px 0 0}
+.pe{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;border-radius:10px;padding:8px 16px;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100vw - 24px);font-size:15px}
+#toast[hidden]{display:none}#toast button{border:0;background:none;color:var(--or);font-weight:700;min-height:40px}
+@media(max-width:480px){.fs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dl"><form id="fl" novalidate>
+ <h2 id="flt">Nova despesa</h2>
+ <div class="fs">
+  <label class="i">Descrição<input type="text" id="f-desc" autocomplete="off"></label>
+  <label>Valor (R$)<input type="text" id="f-valor" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+  <label><span id="f-cl">Fornecedor</span><input type="text" id="f-cont" list="conts" autocomplete="off"><datalist id="conts"></datalist></label>
+  <label class="i">Categoria<select id="f-cat"></select></label>
+  <label class="nc" hidden>Nome da nova categoria<input type="text" id="f-ncn" autocomplete="off"></label>
+  <label class="nc" hidden>Onde entra no DRE<select id="f-ncs"></select></label>
+  <label class="i">Centro de custo (opcional)<input type="text" id="f-cc" list="ccs" autocomplete="off"><datalist id="ccs"></datalist></label>
+  <label>Mês/dia de competência<input type="date" id="f-comp"></label>
+  <label>Vencimento<input type="date" id="f-venc"></label>
+  <label class="ck" id="f-repl"><input type="checkbox" id="f-rep">Repetir todo mês</label>
+  <label id="f-nl" hidden>Quantos meses ao todo<input type="number" id="f-n" min="2" max="60" value="12"></label>
+ </div>
+ <p class="er" id="f-er" role="alert"></p>
+ <div class="pe"><button type="button" class="b" data-x>Cancelar</button><button class="b p">Salvar</button><button class="b p" id="f-ja">Salvar e aprovar</button></div>
+</form></dialog>
+<dialog id="dg"><form id="fg" novalidate><h2 id="dgt"></h2><div id="dgc"></div><p class="er" id="dg-er" role="alert"></p><div class="pe"><button type="button" class="b" data-x>Cancelar</button><button class="b p" id="dgo">Confirmar</button></div></form></dialog>
+<input type="file" id="arq" accept=".ofx,.csv,.txt" hidden>
+<div id="toast" role="status" hidden><span></span><button>Fechar</button></div>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="nuvem.js"></script>
+<script src="extrato.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
