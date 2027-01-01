@@ -17,14 +17,13 @@ const Nuvem = (() => {
       fixo = { h, GRUPOS: g.map(x => ({ c: x.codigo, n: x.nome, t: x.total, tn: x.nome_total, s: s.filter(y => y.grupo === x.codigo).map(y => [y.codigo, y.nome, y.sinal]) })) };
     }
     const [c, ct, cb, l, e, k] = await Promise.all([tudo('categorias', 'id,nome,subgrupo,ativa', ['id']), tudo('contatos', 'id,nome', ['id']), tudo('contas_bancarias', '*', ['id']),
-      tudo('lancamentos', 'id,categoria,descricao,contato,competencia,vencimento,valor,sinal,centro_custo,situacao,pago_em', ['id']), tudo('extrato', 'id,conta_bancaria,data,descricao,valor,ordem,arquivado', ['id']), tudo('conciliacao', '*', ['lancamento'])]);
+      tudo('lancamentos', 'id,categoria,descricao,contato,competencia,vencimento,valor,sinal,centro_custo,situacao,pago_em,conta_bancaria', ['id']), tudo('extrato', 'id,conta_bancaria,data,descricao,valor,ordem,arquivado', ['id']), tudo('conciliacao', '*', ['lancamento'])]);
     const cn = Object.fromEntries(c.map(x => [x.id, x.nome])), pn = Object.fromEntries(ct.map(x => [x.id, x.nome])), lig = {}; k.forEach(x => (lig[x.extrato] ??= []).push(x.lancamento));
     const H = {}; fixo.h.forEach(x => (H[x.mes.slice(0, 7)] ??= []).push([cn[x.categoria], cent(x.valor)]));
-    const conta = cb.find(x => x.ativa);
     return { GRUPOS: fixo.GRUPOS, CATS: c.map(x => [x.nome, x.subgrupo || 'X', x.ativa]), HISTORICO: H, contatos: ct.map(x => x.nome),
-      conta: conta ? { id: conta.id, nome: conta.nome, saldo: cent(conta.saldo_inicial), data: conta.data_saldo } : { id: null, nome: 'Bradesco', saldo: 0, data: '2026-12-31' },
-      l: l.map(x => ({ id: x.id, cat: cn[x.categoria], desc: x.descricao, contato: pn[x.contato] || '', comp: x.competencia, venc: x.vencimento, valor: cent(x.valor), s: x.sinal, cc: x.centro_custo || '', sit: x.situacao, pago: x.pago_em })),
-      e: e.filter(x => x.conta_bancaria === conta?.id).map(x => ({ id: x.id, data: x.data, desc: x.descricao, valor: cent(x.valor), ordem: x.ordem, arq: x.arquivado, lanc: lig[x.id] || null })) };
+      contas: cb.filter(x => x.ativa).map(c => ({ id: c.id, nome: c.nome, saldo: cent(c.saldo_inicial), data: c.data_saldo })),
+      l: l.map(x => ({ id: x.id, cat: cn[x.categoria], desc: x.descricao, contato: pn[x.contato] || '', comp: x.competencia, venc: x.vencimento, valor: cent(x.valor), s: x.sinal, cc: x.centro_custo || '', sit: x.situacao, pago: x.pago_em, conta: x.conta_bancaria })),
+      e: e.map(x => ({ id: x.id, conta: x.conta_bancaria, data: x.data, desc: x.descricao, valor: cent(x.valor), ordem: x.ordem, arq: x.arquivado, lanc: lig[x.id] || null })) };
   }
   return {
     carregar, sessao: async () => (await sb.auth.getSession()).data.session, papel: () => rpc('meu_papel'),
